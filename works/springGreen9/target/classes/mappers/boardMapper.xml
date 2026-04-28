@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.spring.springGreen9.dao.BoardDAO">
+
+  <select id="getBoardList" resultType="com.spring.springGreen9.vo.BoardVO">
+    select * from board order by idx desc;
+  </select>
+
+  <insert id="setBoardInput">
+    insert into board (mid, category, title, content, wdate, readnum)
+    values (#{vo.mid}, #{vo.category}, #{vo.title}, #{vo.content}, default, default);
+  </insert>
+
+  <select id="getRecentInquiryList" resultType="com.spring.springGreen9.vo.BoardVO">
+    select * from board 
+    where category = '문의' 
+    order by idx desc 
+    limit 5;
+  </select>
+
+  <update id="setReadNumPlus">
+    UPDATE board SET readNum = readNum + 1 WHERE idx = #{idx};
+  </update>
+
+  <select id="getBoardContent" resultType="com.spring.springGreen9.vo.BoardVO">
+    SELECT * FROM board WHERE idx = #{idx};
+  </select>
+  
+  <update id="setBoardAnswerInput">
+    UPDATE board 
+    SET anscontent = #{ansContent}, 
+        ansstate = 1 
+    WHERE idx = #{idx};
+  </update>
+  
+  <delete id="setBoardDelete">
+    DELETE FROM board WHERE idx = #{idx};
+  </delete>
+
+  <select id="getBoardCategoryList" resultType="com.spring.springGreen9.vo.BoardVO">
+    SELECT * FROM board 
+    WHERE category = #{category} 
+    ORDER BY idx DESC;
+  </select>
+
+  <select id="getReviewList" resultType="com.spring.springGreen9.vo.BoardVO">
+    SELECT 
+      idx, mid, title, content, star, wDate, category 
+    FROM review 
+    ORDER BY idx DESC;
+  </select>
+
+  <insert id="setReviewInput">
+    INSERT INTO review (mid, title, content, star, wDate, category)
+    VALUES (#{vo.mid}, #{vo.title}, #{vo.content}, #{vo.star}, NOW(), '후기');
+  </insert>
+
+</mapper>

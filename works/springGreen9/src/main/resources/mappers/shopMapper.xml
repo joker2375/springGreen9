@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.spring.springGreen9.dao.ShopDAO">
+
+  <select id="getGiftList" resultType="com.spring.springGreen9.vo.GiftVO">
+    select 
+      idx, 
+      category, 
+      product_name as productName, 
+      price, 
+      product_image as productImage, 
+      content 
+    from gift_shop 
+    order by idx desc;
+  </select>
+  
+  <insert id="setGiftInput">
+    insert into gift_shop (category, product_name, price, product_image, content)
+    values (#{vo.category}, #{vo.productName}, #{vo.price}, #{vo.productImage}, #{vo.content});
+  </insert>
+
+  <delete id="setGiftDelete">
+    delete from gift_shop where idx = #{idx};
+  </delete>
+
+  <select id="getMyGiftBox" resultType="com.spring.springGreen9.vo.GiftVO">
+    select 
+      l.idx,                g.category, 
+      g.product_name as productName, 
+      g.product_image as productImage, 
+      g.price,              l.buy_date as buyDate 
+    from gift_log l
+    inner join gift_shop g on l.gift_idx = g.idx
+    where l.mid = #{mid}
+    order by l.idx desc;
+  </select>
+
+  <update id="updateUserPoint">
+    update member 
+    set point = point - #{price} 
+    where mid = #{mid} and point >= #{price};
+  </update>
+
+  <insert id="setGiftBuyStore">
+    insert into gift_log (mid, gift_idx, buy_date) 
+    values (#{mid}, #{giftIdx}, now());
+  </insert>
+
+  <update id="updateUserPointRefund">
+    update member 
+    set point = point + #{price} 
+    where mid = #{mid};
+  </update>
+
+  <delete id="setGiftRefundDelete">
+    delete from gift_log 
+    where idx = #{logIdx};
+  </delete>
+
+  <delete id="deleteGiftLogWithProduct">
+    delete from gift_log 
+    where gift_idx = #{giftIdx};
+  </delete>
+
+</mapper>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.spring.springGreen9.dao.AdminDAO">
+
+  <select id="getSysLogList" resultType="com.spring.springGreen9.vo.SysLogVO">
+    select 
+      idx, 
+      category, 
+      activity_type, 
+      mid, 
+      content, 
+      date_format(log_date, '%Y-%m-%d %H:%i') as log_date 
+    from sys_log 
+    order by idx desc
+  </select>
+
+  <insert id="setSysLogInput" parameterType="com.spring.springGreen9.vo.SysLogVO">
+    insert into sys_log (category, activity_type, mid, content, log_date)
+    values (#{category}, #{activity_type}, #{mid}, #{content}, now());
+  </insert>
+
+  <select id="getBadWordList" resultType="com.spring.springGreen9.vo.BadWordVO">
+    select * from bad_words order by idx desc;
+  </select>
+
+  <insert id="setBadWordInput">
+    insert into bad_words (word) values (#{word});
+  </insert>
+
+  <delete id="setBadWordDelete">
+    delete from bad_words where idx = #{idx};
+  </delete>
+
+</mapper>

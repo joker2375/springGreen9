@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.spring.springGreen9.dao.MemberDAO">
+
+   <select id="getMemberIdCheck" resultType="com.spring.springGreen9.vo.MemberVO">
+      select * from member where mid = #{mid}
+   </select>
+
+   <select id="getMemberIdxCheck" resultType="com.spring.springGreen9.vo.MemberVO">
+      select * from member where idx = #{idx}
+   </select>
+
+   <select id="getMemberNickCheck" resultType="com.spring.springGreen9.vo.MemberVO">
+      select * from member where nickName = #{nickName}
+   </select>
+       
+   <select id="getMemberLoginCheck" resultType="com.spring.springGreen9.vo.MemberVO">
+      select * from member where mid = #{mid} and pwd = #{pwd}
+   </select>
+       
+   <select id="getMemberList" resultType="com.spring.springGreen9.vo.MemberVO">
+       select * from member order by idx desc;
+   </select>      
+       
+   <insert id="setMemberJoinOk">
+       insert into member (
+         mid, pwd, nickName, name, gender, 
+         birthday, tel, address, email, job, 
+         userInfor
+       ) values (
+           #{vo.mid}, #{vo.pwd}, #{vo.nickName}, #{vo.name}, #{vo.gender}, 
+           #{vo.birthday}, #{vo.tel}, #{vo.address}, #{vo.email}, #{vo.job}, 
+           #{vo.userInfor}
+       )
+   </insert>
+
+   <update id="setMemberPwdChangeOk">
+       update member set pwd = #{vo.pwd} where mid = #{vo.mid}
+   </update>
+
+   <update id="setMemberUpdateOk">
+       update member set 
+         pwd = #{vo.pwd},
+         nickName = #{vo.nickName},
+         email = #{vo.email}
+       where mid = #{vo.mid}
+   </update>
+
+   <update id="setPointUpdate">
+       UPDATE member 
+       SET point = point + #{point} 
+       WHERE mid = #{mid}
+   </update>
+
+   <delete id="setMemberDelete">
+       delete from member where idx = #{idx}
+   </delete>
+
+   <update id="setMemberRestore">
+       UPDATE member SET userDel = 'NO' WHERE idx = #{idx}
+   </update>
+
+   <update id="setMemberAdminUpdate">
+       UPDATE member SET 
+         nickName = #{vo.nickName},
+         name = #{vo.name},
+         userDel = #{vo.userDel}
+       WHERE idx = #{vo.idx}
+   </update>
+		
+	<update id="setWarningCountPlus">
+    UPDATE member 
+    SET warning = warning + 1 
+    WHERE mid = #{mid};
+  </update>
+
+  <update id="setMemberLevelStop">
+    UPDATE member 
+    SET level = 99 
+    WHERE mid = #{mid};
+  </update>
+  
+  <update id="setMemberPardon">
+    UPDATE member
+    SET level = 1, warning = 0, userDel = 'NO'
+    WHERE idx = #{idx};
+  </update>
+		
+</mapper>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:mybatis-spring="http://mybatis.org/schema/mybatis-spring"
+  xmlns:context="http://www.springframework.org/schema/context"
+  xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+    http://mybatis.org/schema/mybatis-spring http://mybatis.org/schema/mybatis-spring-1.2.xsd">
+
+  <!-- 보안 프로퍼티 파일 로드 (구글 API 키 등) -->
+  <context:property-placeholder location="classpath:config.properties" />
+
+  <bean id="captchaSettings" class="java.util.HashMap">
+    <constructor-arg>
+      <map>
+        <entry key="secretKey" value="6LcdOawsAAAAAEgy0TTQDPoPJEjDWpONcGdeGnqI" />
+        <entry key="verifyUrl" value="https://www.google.com/recaptcha/api/siteverify" />
+      </map>
+    </constructor-arg>
+  </bean>
+
+  <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+    <property name="driverClassName" value="com.mysql.jdbc.Driver" />
+    <property name="url" value="jdbc:mysql://localhost:3306/springGreen9?useSSL=false&amp;allowPublicKeyRetrieval=true" />
+    <property name="username" value="root" /> 
+    <property name="password" value="1234" />
+  </bean>
+
+  <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+    <property name="dataSource" ref="dataSource" />
+    <property name="mapperLocations" value="classpath:mappers/**/*Mapper.xml" />
+  </bean>
+
+  <bean id="sqlSession" class="org.mybatis.spring.SqlSessionTemplate">
+    <constructor-arg index="0" ref="sqlSessionFactory" />
+  </bean>
+
+  <mybatis-spring:scan base-package="com.spring.springGreen9.dao" />
+  
+</beans>

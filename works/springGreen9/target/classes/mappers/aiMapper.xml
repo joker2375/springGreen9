@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.spring.springGreen9.dao.AiDAO">
+	
+	<select id="getAiList" resultType="com.spring.springGreen9.vo.AiVO">
+        select * from ai_profiles where mid = #{mid} order by idx desc;
+	</select>
+	
+	<select id="getAiChatInfo" resultType="com.spring.springGreen9.vo.AiVO">
+        SELECT * FROM ai_profiles WHERE idx = #{idx};
+	</select>
+	
+	<select id="getAiChatLog" resultType="com.spring.springGreen9.vo.AiChatVO">
+        select * from ai_chat 
+        where aiIdx = #{idx} and mid = #{mid} 
+        order by idx asc;
+	</select>
+	
+	<select id="getMemberChatCount" resultType="int">
+    SELECT COUNT(*) FROM ai_chat WHERE mid = #{mid};
+	</select>
+	
+	<insert id="setAiCreateOk">
+        insert into ai_profiles (mid, aiName, userCall, persona, backstory, aiImage)
+        values (#{vo.mid}, #{vo.aiName}, #{vo.userCall}, #{vo.persona}, #{vo.backstory}, #{vo.aiImage});
+    </insert>
+   
+		<insert id="setAiChatSave">
+		  INSERT INTO ai_chat (mid, aiIdx, aiName, userMsg, aiMsg, wDate)
+		  VALUES (#{vo.mid}, #{vo.aiIdx}, #{vo.aiName}, IFNULL(#{vo.userMsg}, ''), IFNULL(#{vo.aiMsg}, ''), NOW());
+		</insert>	
+	
+	<delete id="setAiDelete">
+        delete from ai_profiles where idx = #{idx}
+	</delete>
+
+	<select id="getAiLogList" resultType="com.spring.springGreen9.vo.AiLogVO">
+		select 
+			l.*, 
+			a.aiName as aiName,
+			a.aiImage as aiImage
+		from ai_log l
+		inner join ai_profiles a on l.ai_idx = a.idx
+		order by l.idx desc;
+	</select>
+	
+	<!-- V2.0 기능: 호감도 업데이트 -->
+	<update id="setAiAffinityUpdate">
+	    UPDATE ai_profiles SET affinity = affinity + #{amount} WHERE idx = #{idx}
+	</update>
+	
+	<!-- V2.0 기능: 공개 여부 업데이트 -->
+	<update id="setAiPublicUpdate">
+	    UPDATE ai_profiles SET isPublic = #{isPublic} WHERE idx = #{idx}
+	</update>
+	
+	<!-- V2.0 기능: 공개 AI 리스트 가져오기 -->
+	<select id="getPublicAiList" resultType="com.spring.springGreen9.vo.AiVO">
+	    SELECT * FROM ai_profiles WHERE isPublic = 'Y' ORDER BY idx DESC
+	</select>
+	
+</mapper>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.spring.springGreen9.dao.SuggestionDAO">
+
+  <select id="getSuggestionList" resultType="com.spring.springGreen9.vo.SuggestionVO">
+    SELECT * FROM suggestion ORDER BY s_no DESC
+  </select>
+
+  <insert id="setSuggestionInput">
+    INSERT INTO suggestion (title, content, writer, s_date)
+    VALUES (#{vo.title}, #{vo.content}, #{vo.writer}, NOW())
+  </insert>
+
+  <select id="getSuggestionContent" resultType="com.spring.springGreen9.vo.SuggestionVO">
+    SELECT * FROM suggestion WHERE s_no = #{s_no}
+  </select>
+
+  <update id="setReadCountPlus">
+    UPDATE suggestion 
+    SET readcount = readcount + 1 
+    WHERE s_no = #{s_no}
+  </update>
+
+</mapper>

@@ -1,0 +1,13 @@
+# Spring Boot / Maven ignores
+target/
+*.class
+
+# IDE ignores
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Secret Properties
+src/main/resources/config.properties
